@@ -86,9 +86,18 @@ The app expects the Realtime Database to look like this:
 6. Add voter records to the Realtime Database in the format shown above.
 7. Run the app on a device or emulator (Android 8.1 or later).
 
+## 🔐 Security Notes
+
+This is an educational project and has not been security-audited. Don't use it for real elections. Known limitations:
+
+- **Ballot secrecy:** the chosen party is stored on the voter's own record, so anyone who can read the database can see how each person voted. A real system would record the ballot separately from the voter's identity.
+- **Client-side checks:** the app downloads the list of valid Voter IDs and decides who may vote on the device. These checks belong in Firebase security rules or a trusted backend.
+- **Firebase config:** `app/google-services.json` identifies the Firebase project. Use your own file, and lock the database down with security rules.
+
 ## 🛣️ Roadmap
 
 - [ ] Add a results screen with live vote counts per party
+- [ ] Store ballots separately from voter records to keep votes secret
 - [ ] Add Firebase security rules so only verified voters can write their own record
 - [ ] Load the ballot from the database instead of hard-coding it
 - [ ] Add an admin panel for managing voters and parties
